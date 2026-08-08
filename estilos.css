@@ -1,0 +1,1689 @@
+/* =====================================================
+   CONFIGURACIÓN GENERAL
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family: "Poppins", sans-serif;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(255, 0, 102, 0.35),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(140, 0, 255, 0.30),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #090309,
+            #17000d,
+            #09000e
+        );
+
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+   FONDO
+===================================================== */
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at center,
+            transparent 20%,
+            rgba(0, 0, 0, 0.45)
+        );
+
+    z-index: -3;
+}
+
+
+/* =====================================================
+   CORAZONES DEL FONDO
+===================================================== */
+
+.corazones {
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+.corazones::before {
+    content: "♥   ♥   ♥   ♥   ♥   ♥   ♥";
+
+    position: absolute;
+
+    left: 5%;
+
+    bottom: -80px;
+
+    color: #ff2f75;
+
+    font-size: 24px;
+
+    letter-spacing: 45px;
+
+    opacity: 0.6;
+
+    animation:
+        corazonesFlotando 13s linear infinite;
+}
+
+.corazones::after {
+    content: "♥   ♥   ♥   ♥   ♥   ♥";
+
+    position: absolute;
+
+    left: 45%;
+
+    bottom: -150px;
+
+    color: #ff6b9d;
+
+    font-size: 18px;
+
+    letter-spacing: 60px;
+
+    opacity: 0.4;
+
+    animation:
+        corazonesFlotando 17s linear infinite;
+
+    animation-delay: 4s;
+}
+
+@keyframes corazonesFlotando {
+
+    0% {
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    80% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform:
+            translateY(-120vh)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =====================================================
+   INICIO
+===================================================== */
+
+.inicio {
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 30px;
+
+    text-align: center;
+}
+
+.contenedor {
+    width: 100%;
+
+    max-width: 720px;
+
+    padding: 60px 45px;
+
+    border-radius: 35px;
+
+    background:
+        rgba(255, 255, 255, 0.055);
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.15);
+
+    backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 25px 80px
+        rgba(0, 0, 0, 0.55),
+
+        0 0 60px
+        rgba(255, 0, 100, 0.15);
+
+    animation:
+        aparecer 1.2s ease;
+}
+
+
+/* =====================================================
+   CORAZÓN PRINCIPAL
+===================================================== */
+
+.icono-corazon {
+    font-size: 75px;
+
+    margin-bottom: 15px;
+
+    display: inline-block;
+
+    filter:
+        drop-shadow(
+            0 0 18px
+            rgba(255, 30, 110, 0.8)
+        );
+
+    animation:
+        latido 1.5s ease-in-out infinite;
+}
+
+@keyframes latido {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.14);
+    }
+}
+
+
+/* =====================================================
+   TEXTOS
+===================================================== */
+
+.pequeno {
+    color: #ff9cbd;
+
+    font-size: 14px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+
+    text-transform: uppercase;
+}
+
+h1 {
+    font-family:
+        "Dancing Script",
+        cursive;
+
+    font-size:
+        clamp(55px, 9vw, 90px);
+
+    line-height: 1;
+
+    color: #ff72a8;
+
+    text-shadow:
+        0 0 10px
+        rgba(255, 23, 109, 0.8),
+
+        0 0 30px
+        rgba(255, 23, 109, 0.45),
+
+        0 0 70px
+        rgba(255, 23, 109, 0.2);
+
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-family:
+        "Dancing Script",
+        cursive;
+
+    font-size: 38px;
+
+    font-weight: 600;
+
+    color: #ffffff;
+
+    margin-bottom: 20px;
+}
+
+.descripcion {
+    max-width: 560px;
+
+    margin: 0 auto 30px;
+
+    color: #ded7dc;
+
+    font-size: 16px;
+
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   BOTÓN PRINCIPAL
+===================================================== */
+
+.boton-principal {
+    border: none;
+
+    outline: none;
+
+    padding: 16px 35px;
+
+    border-radius: 50px;
+
+    color: white;
+
+    font-family:
+        "Poppins",
+        sans-serif;
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff176d,
+            #b300ff
+        );
+
+    box-shadow:
+        0 8px 25px
+        rgba(255, 23, 109, 0.35),
+
+        0 0 25px
+        rgba(255, 23, 109, 0.25);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.boton-principal:hover {
+    transform:
+        translateY(-5px)
+        scale(1.03);
+
+    box-shadow:
+        0 12px 35px
+        rgba(255, 23, 109, 0.5),
+
+        0 0 45px
+        rgba(255, 23, 109, 0.4);
+}
+
+.boton-principal:active {
+    transform:
+        scale(0.97);
+}
+
+
+/* =====================================================
+   SORPRESA
+===================================================== */
+
+.sorpresa {
+    min-height: 100vh;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 50px 30px;
+
+    text-align: center;
+}
+
+.sorpresa.activa {
+    display: flex;
+
+    animation:
+        aparecer 1s ease;
+}
+
+.contenido-sorpresa {
+    width: 100%;
+
+    max-width: 900px;
+
+    padding: 45px 25px;
+}
+
+.mensaje-inicial {
+    max-width: 650px;
+
+    margin:
+        0 auto 35px;
+
+    color: #e6dce2;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   BOTONES CARTA Y TORTA
+===================================================== */
+
+.botones {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 30px;
+
+    flex-wrap: wrap;
+
+    margin-top: 35px;
+}
+
+.botones button {
+    position: relative;
+
+    width: 175px;
+
+    height: 175px;
+
+    border-radius: 30px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.16);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.10),
+            rgba(255, 255, 255, 0.035)
+        );
+
+    color: white;
+
+    cursor: pointer;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-family:
+        "Poppins",
+        sans-serif;
+
+    font-size: 17px;
+
+    backdrop-filter: blur(15px);
+
+    -webkit-backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 15px 35px
+        rgba(0, 0, 0, 0.25);
+
+    transition:
+        transform 0.35s ease,
+        background 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.botones button:hover {
+    transform:
+        translateY(-12px);
+
+    background:
+        rgba(255, 40, 120, 0.14);
+
+    box-shadow:
+        0 20px 45px
+        rgba(255, 23, 109, 0.22),
+
+        0 0 30px
+        rgba(255, 23, 109, 0.15);
+}
+
+.botones button:active {
+    transform:
+        translateY(-5px)
+        scale(0.97);
+}
+
+.emoji {
+    font-size: 65px;
+
+    filter:
+        drop-shadow(
+            0 5px 12px
+            rgba(255, 0, 100, 0.25)
+        );
+}
+
+.botones button span:last-child {
+    font-size: 17px;
+
+    font-weight: 500;
+}
+
+
+/* =====================================================
+   BOTÓN MÚSICA
+===================================================== */
+
+.boton-musica {
+    margin-top: 35px;
+
+    padding: 12px 25px;
+
+    border-radius: 50px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.2);
+
+    background:
+        rgba(255, 255, 255, 0.07);
+
+    color: #fff;
+
+    font-family:
+        "Poppins",
+        sans-serif;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(10px);
+
+    transition: 0.3s;
+}
+
+.boton-musica:hover {
+    background:
+        rgba(255, 23, 109, 0.2);
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 0 20px
+        rgba(255, 23, 109, 0.25);
+}
+
+
+/* =====================================================
+   RECUERDOS
+===================================================== */
+
+.recuerdos {
+    min-height: 100vh;
+
+    padding:
+        100px 30px;
+
+    text-align: center;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+.recuerdos h1 {
+    margin-bottom: 20px;
+}
+
+.texto-recuerdos {
+    max-width: 650px;
+
+    margin:
+        0 auto 45px;
+
+    color: #ded7dc;
+
+    font-size: 16px;
+
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   GALERÍA DE 4 FOTOS
+===================================================== */
+
+.galeria {
+    width: 100%;
+
+    max-width: 950px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 30px;
+
+    margin:
+        20px auto 45px;
+}
+
+
+/* =====================================================
+   TARJETA DE FOTO
+===================================================== */
+
+.foto {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 25px;
+
+    padding: 8px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 70, 130, 0.65),
+            rgba(160, 40, 255, 0.55)
+        );
+
+    box-shadow:
+        0 20px 50px
+        rgba(0, 0, 0, 0.45),
+
+        0 0 35px
+        rgba(255, 40, 120, 0.12);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.foto:hover {
+    transform:
+        translateY(-10px)
+        scale(1.02);
+
+    box-shadow:
+        0 30px 60px
+        rgba(0, 0, 0, 0.55),
+
+        0 0 45px
+        rgba(255, 40, 120, 0.3);
+}
+
+
+/* =====================================================
+   IMAGEN
+===================================================== */
+
+.foto img {
+    display: block;
+
+    width: 100%;
+
+    height: 390px;
+
+    object-fit: cover;
+
+    border-radius: 19px;
+
+    transition:
+        transform 0.6s ease;
+}
+
+.foto:hover img {
+    transform:
+        scale(1.06);
+}
+
+
+/* =====================================================
+   TEXTO SOBRE FOTO
+===================================================== */
+
+.texto-foto {
+    position: absolute;
+
+    left: 8px;
+
+    right: 8px;
+
+    bottom: 8px;
+
+    padding:
+        35px 15px 15px;
+
+    border-radius:
+        0 0 19px 19px;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(0, 0, 0, 0.78)
+        );
+
+    color: white;
+
+    font-family:
+        "Dancing Script",
+        cursive;
+
+    font-size: 26px;
+
+    text-shadow:
+        0 2px 8px
+        rgba(0, 0, 0, 0.8);
+}
+
+
+/* =====================================================
+   FRASE FINAL
+===================================================== */
+
+.frase-recuerdos {
+    max-width: 700px;
+
+    margin-top: 20px;
+
+    font-family:
+        "Dancing Script",
+        cursive;
+
+    font-size: 30px;
+
+    line-height: 1.5;
+
+    color: #ff9abc;
+
+    text-shadow:
+        0 0 15px
+        rgba(255, 50, 120, 0.35);
+}
+
+
+/* =====================================================
+   VENTANA DE FRASE AL TOCAR FOTO
+===================================================== */
+
+.mensaje-amor {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 200;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 25px;
+
+    background:
+        rgba(0, 0, 0, 0.78);
+
+    backdrop-filter:
+        blur(10px);
+
+    -webkit-backdrop-filter:
+        blur(10px);
+
+    animation:
+        aparecerMensaje 0.4s ease;
+}
+
+.mensaje-amor.cerrando {
+    animation:
+        desaparecerMensaje 0.3s ease forwards;
+}
+
+.mensaje-amor-contenido {
+    width: 100%;
+
+    max-width: 520px;
+
+    padding:
+        50px 35px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #260c1c,
+            #15081c
+        );
+
+    border:
+        1px solid
+        rgba(255, 100, 160, 0.3);
+
+    box-shadow:
+        0 25px 80px
+        rgba(0, 0, 0, 0.6),
+
+        0 0 50px
+        rgba(255, 30, 120, 0.25);
+
+    animation:
+        subirMensaje 0.5s ease;
+}
+
+.corazon-mensaje {
+    font-size: 65px;
+
+    margin-bottom: 15px;
+
+    filter:
+        drop-shadow(
+            0 0 15px
+            rgba(255, 30, 120, 0.8)
+        );
+
+    animation:
+        latido 1.4s infinite;
+}
+
+.mensaje-amor-contenido p {
+    font-family:
+        "Dancing Script",
+        cursive;
+
+    font-size: 30px;
+
+    line-height: 1.5;
+
+    color: #ffd8e7;
+
+    margin-bottom: 30px;
+}
+
+.mensaje-amor-contenido button {
+    border: none;
+
+    padding:
+        12px 28px;
+
+    border-radius: 30px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff176d,
+            #b300ff
+        );
+
+    font-family:
+        "Poppins",
+        sans-serif;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    box-shadow:
+        0 8px 25px
+        rgba(255, 23, 109, 0.3);
+
+    transition:
+        transform 0.3s ease;
+}
+
+.mensaje-amor-contenido button:hover {
+    transform:
+        translateY(-3px)
+        scale(1.04);
+}
+
+@keyframes aparecerMensaje {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+@keyframes subirMensaje {
+
+    from {
+        transform:
+            translateY(40px)
+            scale(0.9);
+
+        opacity: 0;
+    }
+
+    to {
+        transform:
+            translateY(0)
+            scale(1);
+
+        opacity: 1;
+    }
+
+}
+
+@keyframes desaparecerMensaje {
+
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+
+}
+
+
+/* =====================================================
+   MODALES
+===================================================== */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 50;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 25px;
+
+    background:
+        rgba(0, 0, 0, 0.78);
+
+    backdrop-filter:
+        blur(12px);
+
+    -webkit-backdrop-filter:
+        blur(12px);
+}
+
+.modal.activo {
+    display: flex;
+
+    animation:
+        aparecerModal 0.45s ease;
+}
+
+@keyframes aparecerModal {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* =====================================================
+   CARTA
+===================================================== */
+
+.carta {
+    position: relative;
+
+    width: 100%;
+
+    max-width: 570px;
+
+    max-height: 85vh;
+
+    overflow-y: auto;
+
+    padding:
+        45px 40px;
+
+    border-radius: 12px;
+
+    color: #4c2938;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fffdfd,
+            #fff1f6
+        );
+
+    box-shadow:
+        0 30px 100px
+        rgba(0, 0, 0, 0.55),
+
+        0 0 50px
+        rgba(255, 50, 120, 0.25);
+
+    animation:
+        cartaEntrar 0.7s ease;
+}
+
+@keyframes cartaEntrar {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(40px)
+            rotate(-2deg)
+            scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            rotate(0)
+            scale(1);
+    }
+}
+
+
+/* =====================================================
+   SOBRE
+===================================================== */
+
+.sobre {
+    font-size: 65px;
+
+    margin-bottom: 10px;
+
+    animation:
+        flotarSobre 2s ease-in-out infinite;
+}
+
+@keyframes flotarSobre {
+
+    0%,
+    100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-7px);
+    }
+}
+
+.carta h2 {
+    color: #a32b58;
+
+    font-size: 43px;
+
+    margin-bottom: 5px;
+}
+
+.carta h3 {
+    color: #c34a78;
+
+    font-family:
+        "Dancing Script",
+        cursive;
+
+    font-size: 32px;
+
+    margin-bottom: 25px;
+}
+
+.carta p {
+    color: #593b48;
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+    margin-bottom: 18px;
+}
+
+.frase-final {
+    font-family:
+        "Dancing Script",
+        cursive;
+
+    color: #a52c59 !important;
+
+    font-size: 28px !important;
+
+    margin-top: 30px;
+}
+
+.firma {
+    font-family:
+        "Dancing Script",
+        cursive;
+
+    color: #c13e70 !important;
+
+    font-size: 28px !important;
+
+    margin-top: 10px;
+}
+
+
+/* =====================================================
+   BOTÓN CERRAR
+===================================================== */
+
+.cerrar {
+    position: absolute;
+
+    top: 12px;
+
+    right: 15px;
+
+    width: 38px;
+
+    height: 38px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background:
+        rgba(0, 0, 0, 0.06);
+
+    color: #777;
+
+    font-size: 28px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.cerrar:hover {
+    background:
+        rgba(255, 0, 80, 0.12);
+
+    color: #b32b59;
+
+    transform:
+        rotate(90deg);
+}
+
+
+/* =====================================================
+   TORTA
+===================================================== */
+
+.torta-contenedor {
+    position: relative;
+
+    width: 100%;
+
+    max-width: 520px;
+
+    padding:
+        45px 30px;
+
+    text-align: center;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.10),
+            rgba(255,255,255,0.04)
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,0.15);
+
+    backdrop-filter:
+        blur(18px);
+
+    box-shadow:
+        0 30px 100px
+        rgba(0,0,0,0.6),
+
+        0 0 50px
+        rgba(255,23,109,0.15);
+
+    animation:
+        cartaEntrar 0.6s ease;
+}
+
+.torta-contenedor h2 {
+    color: #ff80ad;
+
+    font-size: 38px;
+
+    text-shadow:
+        0 0 20px
+        rgba(255, 40, 120, 0.5);
+}
+
+.torta-contenedor h3 {
+    font-family:
+        "Dancing Script",
+        cursive;
+
+    font-size: 30px;
+
+    color: white;
+
+    margin-bottom: 10px;
+}
+
+
+/* =====================================================
+   TORTA
+===================================================== */
+
+.torta {
+    position: relative;
+
+    width: 300px;
+
+    height: 280px;
+
+    margin:
+        20px auto 10px;
+}
+
+
+/* PLATO */
+
+.plato {
+    position: absolute;
+
+    left: 15px;
+
+    bottom: 20px;
+
+    width: 270px;
+
+    height: 28px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            #ffffff,
+            #cfcfcf
+        );
+
+    box-shadow:
+        0 8px 15px
+        rgba(0,0,0,0.4);
+}
+
+
+/* PASTEL */
+
+.pastel {
+    position: absolute;
+
+    left: 55px;
+
+    bottom: 47px;
+
+    width: 190px;
+
+    height: 105px;
+
+    border-radius:
+        12px 12px 22px 22px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ff9fc0,
+            #e63c76
+        );
+
+    box-shadow:
+        inset 0 -20px
+        rgba(170, 20, 70, 0.25),
+
+        0 10px 20px
+        rgba(0,0,0,0.25);
+}
+
+
+/* CREMA */
+
+.crema {
+    position: absolute;
+
+    left: 47px;
+
+    bottom: 125px;
+
+    width: 205px;
+
+    height: 50px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            #ffffff,
+            #ffe7ef
+        );
+
+    box-shadow:
+        0 8px 0
+        #ffbfd2;
+}
+
+
+/* VELA */
+
+.vela {
+    position: absolute;
+
+    z-index: 5;
+
+    left: 141px;
+
+    bottom: 165px;
+
+    width: 19px;
+
+    height: 68px;
+
+    border-radius: 6px;
+
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #ffffff 0px,
+            #ffffff 7px,
+            #ff77a5 7px,
+            #ff77a5 12px
+        );
+
+    box-shadow:
+        0 5px 10px
+        rgba(0,0,0,0.2);
+}
+
+
+/* LLAMA */
+
+.llama {
+    position: absolute;
+
+    left: 1px;
+
+    top: -30px;
+
+    width: 18px;
+
+    height: 28px;
+
+    border-radius:
+        50% 50% 50% 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff176,
+            #ff9800
+        );
+
+    transform:
+        rotate(-45deg);
+
+    filter:
+        drop-shadow(
+            0 0 10px
+            #ff9800
+        );
+
+    animation:
+        llama 0.7s
+        ease-in-out
+        infinite alternate;
+}
+
+@keyframes llama {
+
+    from {
+        transform:
+            rotate(-45deg)
+            scale(1);
+    }
+
+    to {
+        transform:
+            rotate(-45deg)
+            scale(1.18);
+    }
+}
+
+.torta-contenedor > p {
+    color: #f4dce5;
+
+    font-size: 17px;
+
+    margin-bottom: 20px;
+}
+
+
+/* =====================================================
+   SCROLL DE CARTA
+===================================================== */
+
+.carta::-webkit-scrollbar {
+    width: 6px;
+}
+
+.carta::-webkit-scrollbar-thumb {
+    background:
+        #e88aaa;
+
+    border-radius: 20px;
+}
+
+
+/* =====================================================
+   ANIMACIÓN GENERAL
+===================================================== */
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(25px)
+            scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =====================================================
+   CELULARES
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .inicio {
+        padding: 18px;
+    }
+
+    .contenedor {
+        padding:
+            45px 22px;
+
+        border-radius: 25px;
+    }
+
+    .icono-corazon {
+        font-size: 60px;
+    }
+
+    h1 {
+        font-size:
+            clamp(48px, 15vw, 65px);
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+
+    .descripcion {
+        font-size: 14px;
+
+        line-height: 1.8;
+    }
+
+
+    /* ==============================
+       SORPRESA
+    =============================== */
+
+    .sorpresa {
+        padding:
+            60px 18px;
+    }
+
+
+    /* ==============================
+       BOTONES
+    =============================== */
+
+    .botones {
+        gap: 15px;
+    }
+
+    .botones button {
+        width: 145px;
+
+        height: 145px;
+
+        border-radius: 25px;
+    }
+
+    .emoji {
+        font-size: 50px;
+    }
+
+
+    /* ==============================
+       FOTOS
+    =============================== */
+
+    .recuerdos {
+        padding:
+            80px 18px;
+    }
+
+    .texto-recuerdos {
+        font-size: 14px;
+
+        line-height: 1.8;
+    }
+
+    .galeria {
+        grid-template-columns:
+            1fr;
+
+        gap: 25px;
+
+        max-width: 500px;
+    }
+
+    .foto img {
+        height: 420px;
+    }
+
+    .frase-recuerdos {
+        font-size: 26px;
+    }
+
+
+    /* ==============================
+       FRASE AL TOCAR FOTO
+    =============================== */
+
+    .mensaje-amor-contenido {
+        padding:
+            40px 22px;
+    }
+
+    .mensaje-amor-contenido p {
+        font-size: 27px;
+    }
+
+
+    /* ==============================
+       CARTA
+    =============================== */
+
+    .carta {
+        padding:
+            40px 22px;
+
+        max-height: 88vh;
+    }
+
+    .carta h2 {
+        font-size: 35px;
+    }
+
+    .carta h3 {
+        font-size: 28px;
+    }
+
+    .carta p {
+        font-size: 14px;
+
+        line-height: 1.8;
+    }
+
+
+    /* ==============================
+       TORTA
+    =============================== */
+
+    .torta-contenedor {
+        padding:
+            40px 15px;
+    }
+
+    .torta {
+        transform:
+            scale(0.85);
+
+        margin:
+            0 auto -10px;
+    }
+
+}
+
+
+/* =====================================================
+   CELULARES PEQUEÑOS
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .botones button {
+        width: 125px;
+
+        height: 125px;
+    }
+
+    .emoji {
+        font-size: 43px;
+    }
+
+    .botones button span:last-child {
+        font-size: 14px;
+    }
+
+    .foto img {
+        height: 330px;
+    }
+
+    .torta {
+        transform:
+            scale(0.72);
+
+        margin-bottom:
+            -50px;
+    }
+
+}

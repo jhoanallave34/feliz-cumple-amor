@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Feliz Cumpleaños César ❤️
+    </title>
+
+
+    <!-- =================================================
+         CSS
+    ================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="estilos.css"
+    >
+
+
+    <!-- =================================================
+         FUENTES
+    ================================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =================================================
+         MÚSICA
+         Déjala con tu canción
+    ================================================== -->
+
+    <audio
+        id="musica"
+        loop
+        autoplay
+    >
+
+        <source
+            src="musica/cancion.mp3"
+            type="audio/mpeg"
+        >
+
+    </audio>
+
+
+
+    <!-- =================================================
+         CORAZONES DE FONDO
+    ================================================== -->
+
+    <div class="corazones"></div>
+
+
+
+    <!-- =================================================
+         PANTALLA DE INICIO
+    ================================================== -->
+
+    <main class="inicio">
+
+
+        <div class="contenedor">
+
+
+            <!-- CORAZÓN -->
+
+            <div class="icono-corazon">
+
+                ❤️
+
+            </div>
+
+
+
+            <!-- TEXTO PEQUEÑO -->
+
+            <p class="pequeno">
+
+                Tengo una sorpresa para ti...
+
+            </p>
+
+
+
+            <!-- TÍTULO -->
+
+            <h1>
+
+                Feliz cumpleaños
+
+            </h1>
+
+
+
+            <!-- NOMBRE -->
+
+            <h2>
+
+                Amorcito César Cruz ❤️
+
+            </h2>
+
+
+
+            <!-- MENSAJE -->
+
+            <p class="descripcion">
+
+                Hoy quiero celebrar tu vida
+                y agradecer por cada momento
+                bonito que hemos compartido.
+
+                Preparé este pequeño detalle
+                especialmente para ti,
+                porque eres alguien muy especial
+                para mí. ❤️
+
+            </p>
+
+
+
+            <!-- BOTÓN -->
+
+            <button
+                class="boton-principal"
+                onclick="abrirSorpresa()"
+            >
+
+                ✨ Abrir mi sorpresa ✨
+
+            </button>
+
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =================================================
+         SORPRESA
+    ================================================== -->
+
+    <section
+        id="sorpresa"
+        class="sorpresa"
+    >
+
+
+        <div class="contenido-sorpresa">
+
+
+            <p class="pequeno">
+
+                Para alguien muy especial ❤️
+
+            </p>
+
+
+
+            <h1>
+
+                Feliz cumpleaños
+
+            </h1>
+
+
+
+            <h2>
+
+                Amorcito César Cruz ❤️
+
+            </h2>
+
+
+
+            <p class="mensaje-inicial">
+
+                Hoy no quiero regalarte solamente
+                una página...
+
+                quiero regalarte un pequeño pedacito
+                de todo lo que siento por ti. ❤️
+
+            </p>
+
+
+
+            <!-- =================================================
+                 BOTONES
+            ================================================== -->
+
+            <div class="botones">
+
+
+                <!-- CARTA -->
+
+                <button
+                    onclick="mostrarCarta()"
+                >
+
+                    <span class="emoji">
+
+                        💌
+
+                    </span>
+
+                    <span>
+
+                        Carta
+
+                    </span>
+
+                </button>
+
+
+
+                <!-- TORTA -->
+
+                <button
+                    onclick="mostrarTorta()"
+                >
+
+                    <span class="emoji">
+
+                        🎂
+
+                    </span>
+
+                    <span>
+
+                        Torta
+
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+
+            <!-- BOTÓN DE MÚSICA -->
+
+            <button
+                class="boton-musica"
+                onclick="controlarMusica()"
+            >
+
+                🔊 Música: ON
+
+            </button>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         NUESTROS RECUERDOS
+    ================================================== -->
+
+    <section
+        class="recuerdos"
+        id="recuerdos"
+    >
+
+
+        <p class="pequeno">
+
+            Un poquito de nosotros ❤️
+
+        </p>
+
+
+
+        <h1>
+
+            Nuestros recuerdos
+
+        </h1>
+
+
+
+        <p class="texto-recuerdos">
+
+            Hay momentos que pasan,
+            pero los recuerdos contigo
+            se quedan para siempre. ❤️
+
+        </p>
+
+
+
+        <!-- =================================================
+             GALERÍA DE 4 FOTOS
+        ================================================== -->
+
+        <div class="galeria">
+
+
+            <!-- =========================
+                 FOTO 1
+            ========================== -->
+
+            <div
+                class="foto"
+                onclick="mostrarFrase(0)"
+            >
+
+                <img
+                    src="fotos/foto1.jpg"
+                    alt="Nuestro recuerdo 1"
+                >
+
+
+                <div class="texto-foto">
+
+                    Nuestro momento ❤️
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 FOTO 2
+            ========================== -->
+
+            <div
+                class="foto"
+                onclick="mostrarFrase(1)"
+            >
+
+                <img
+                    src="fotos/foto2.jpg"
+                    alt="Nuestro recuerdo 2"
+                >
+
+
+                <div class="texto-foto">
+
+                    Un recuerdo contigo 💕
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 FOTO 3
+            ========================== -->
+
+            <div
+                class="foto"
+                onclick="mostrarFrase(2)"
+            >
+
+                <img
+                    src="fotos/foto3.jpg"
+                    alt="Nuestro recuerdo 3"
+                >
+
+
+                <div class="texto-foto">
+
+                    Tú y yo 💗
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 FOTO 4
+            ========================== -->
+
+            <div
+                class="foto"
+                onclick="mostrarFrase(3)"
+            >
+
+                <img
+                    src="fotos/foto4.jpg"
+                    alt="Nuestro recuerdo 4"
+                >
+
+
+                <div class="texto-foto">
+
+                    Siempre tú ❤️
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             FRASE FINAL
+        ================================================== -->
+
+        <p class="frase-recuerdos">
+
+            "De todos mis recuerdos favoritos,
+            siempre estás tú." ❤️
+
+        </p>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         CARTA DE AMOR
+    ================================================== -->
+
+    <div
+        id="modalCarta"
+        class="modal"
+    >
+
+
+        <div class="carta">
+
+
+            <!-- CERRAR -->
+
+            <button
+                class="cerrar"
+                onclick="cerrarCarta()"
+            >
+
+                ×
+
+            </button>
+
+
+
+            <!-- SOBRE -->
+
+            <div class="sobre">
+
+                💌
+
+            </div>
+
+
+
+            <h2>
+
+                Feliz cumpleaños
+
+            </h2>
+
+
+
+            <h3>
+
+                Amorcito César ❤️
+
+            </h3>
+
+
+
+            <!-- MENSAJE -->
+
+            <p>
+
+                Hoy es un día muy especial porque
+                celebramos tu vida.
+
+                Y quiero aprovechar este momento
+                para recordarte lo importante
+                que eres para mí.
+
+            </p>
+
+
+
+            <p>
+
+                Quizás unas palabras no sean suficientes
+                para expresar todo lo que siento,
+                pero quiero que sepas que cada momento
+                que compartimos tiene un lugar especial
+                en mi corazón.
+
+            </p>
+
+
+
+            <p>
+
+                Gracias por cada sonrisa,
+                cada conversación y cada momento
+                bonito que hemos vivido juntos.
+
+            </p>
+
+
+
+            <p>
+
+                Deseo que este nuevo año de tu vida
+                esté lleno de felicidad,
+                sueños cumplidos,
+                salud y muchas razones
+                para sonreír.
+
+            </p>
+
+
+
+            <p>
+
+                Espero que podamos seguir creando
+                recuerdos juntos y celebrando
+                muchos cumpleaños más.
+
+            </p>
+
+
+
+            <p>
+
+                Nunca olvides lo especial que eres
+                y lo mucho que significas para mí. ❤️
+
+            </p>
+
+
+
+            <!-- FRASE FINAL -->
+
+            <p class="frase-final">
+
+                Feliz cumpleaños,
+                mi amorcito César. ❤️
+
+            </p>
+
+
+
+            <p class="firma">
+
+                Con todo mi cariño ❤️
+
+            </p>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         TORTA
+    ================================================== -->
+
+    <div
+        id="modalTorta"
+        class="modal"
+    >
+
+
+        <div class="torta-contenedor">
+
+
+            <!-- CERRAR -->
+
+            <button
+                class="cerrar"
+                onclick="cerrarTorta()"
+            >
+
+                ×
+
+            </button>
+
+
+
+            <h2>
+
+                🎂 Feliz cumpleaños 🎂
+
+            </h2>
+
+
+
+            <h3>
+
+                César Cruz ❤️
+
+            </h3>
+
+
+
+            <!-- TORTA -->
+
+            <div class="torta">
+
+
+                <!-- VELA -->
+
+                <div class="vela">
+
+                    <div class="llama"></div>
+
+                </div>
+
+
+
+                <!-- CREMA -->
+
+                <div class="crema"></div>
+
+
+
+                <!-- PASTEL -->
+
+                <div class="pastel"></div>
+
+
+
+                <!-- PLATO -->
+
+                <div class="plato"></div>
+
+
+            </div>
+
+
+
+            <p>
+
+                ✨ Pide un deseo ✨
+
+            </p>
+
+
+
+            <button
+                class="boton-principal"
+                onclick="celebrar()"
+            >
+
+                ❤️ Celebrar ❤️
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         JAVASCRIPT
+    ================================================== -->
+
+    <script
+        src="script.js"
+    ></script>
+
+
+</body>
+
+</html>
